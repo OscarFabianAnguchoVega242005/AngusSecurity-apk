@@ -1,0 +1,45 @@
+name: Renovar la base de protección
+
+# Cada día trae los virus y apps espía recién publicados. Los celulares la
+# descargan solos: no hace falta una versión nueva de la app.
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: renovar
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar las fuentes
+        run: |
+          mkdir "$RUNNER_TEMP/fuentes"
+          cd "$RUNNER_TEMP/fuentes"
+          git clone -q --depth 1 https://github.com/AssoEchap/stalkerware-indicators echap
+          git clone -q --depth 1 https://github.com/Zimperium/IOC zimperium
+          git clone -q --depth 1 https://github.com/eset/malware-ioc eset
+          git clone -q --depth 1 https://github.com/mvt-project/mvt-indicators mvt
+          git clone -q --depth 1 https://github.com/AmnestyTech/investigations amnesty
+      - name: Armar la base
+        run: |
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" -q install pyyaml==6.0.2
+          "$RUNNER_TEMP/py/bin/python" herramientas/generar.py "$RUNNER_TEMP/fuentes"
+      - name: Publicar si cambió
+        run: |
+          git add proteccion
+          if git diff --cached --quiet; then
+            echo "Sin cambios"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Renovar la base de protección"
+          git push -q
