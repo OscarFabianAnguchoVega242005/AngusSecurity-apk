@@ -41,6 +41,7 @@ NO_SON_MUESTRAS = re.compile(r"pdf|ipas|native|using-virtualization|CorunaDarkSw
 
 FUENTES = [
     "Zimperium zLabs, repositorio IOC",
+    "F-Droid, firmas del catálogo",
     "Echap, stalkerware-indicators (CC BY 4.0)",
     "ESET, malware-ioc (BSD 2-Clause)",
     "MVT, mvt-indicators (MIT)",
