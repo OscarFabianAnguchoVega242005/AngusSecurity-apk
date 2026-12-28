@@ -1,7 +1,7 @@
 # Angus Security para Android
 
-Descargas oficiales de **Angus Security**, la app que revisa cada app de tu
-celular, te avisa si es peligrosa y la deja sin internet.
+Descargas oficiales de **Angus Security**, la app que vigila las apps, los
+enlaces y las llamadas de tu celular y frena lo peligroso por su cuenta.
 
 Descarga siempre el archivo `AngusSecurity.apk` desde
 [la última versión](https://github.com/OscarFabianAnguchoVega242005/AngusSecurity-apk/releases/latest)
@@ -28,6 +28,16 @@ público de:
 - [Amnistía Internacional, investigations](https://github.com/AmnestyTech/investigations), licencia CC BY
 - [F-Droid](https://f-droid.org): las firmas de su catálogo de apps libres
 - Las firmas que cada empresa publica en su dominio (Digital Asset Links)
+
+Los enlaces de estafa (`herramientas/enlaces.py`) vienen de:
+
+- [Phishing.Database](https://github.com/Phishing-Database/Phishing.Database), licencia MIT
+- [durablenapkin, scamblocklist](https://github.com/durablenapkin/scamblocklist), licencia MIT
+- [Global Anti-Scam Org, lista de elliotwutingfeng](https://github.com/elliotwutingfeng/GlobalAntiScamOrg-blocklist), licencia BSD 3-Clause
+- [Majestic Million](https://majestic.com/reports/majestic-million), licencia CC BY 3.0: los
+  sitios más enlazados del mundo, para no confundir uno conocido con una estafa
+
+Los sitios oficiales de cada marca están en `herramientas/sitios.json`.
 
 Solo contiene huellas y nombres, nunca archivos dañinos. Los datos se
 reorganizaron para que la app los consulte rápido.
