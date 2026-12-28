@@ -26,6 +26,7 @@ público de:
 - [ESET, malware-ioc](https://github.com/eset/malware-ioc), licencia BSD 2-Clause, Copyright (c) ESET
 - [MVT, mvt-indicators](https://github.com/mvt-project/mvt-indicators), licencia MIT
 - [Amnistía Internacional, investigations](https://github.com/AmnestyTech/investigations), licencia CC BY
+- [F-Droid](https://f-droid.org): las firmas de su catálogo de apps libres
 - Las firmas que cada empresa publica en su dominio (Digital Asset Links)
 
 Solo contiene huellas y nombres, nunca archivos dañinos. Los datos se

@@ -27,6 +27,7 @@ jobs:
           git clone -q --depth 1 https://github.com/eset/malware-ioc eset
           git clone -q --depth 1 https://github.com/mvt-project/mvt-indicators mvt
           git clone -q --depth 1 https://github.com/AmnestyTech/investigations amnesty
+          curl -sSfL --retry 3 -o fdroid.json https://f-droid.org/repo/index-v2.json
       - name: Armar la base
         run: |
           python3 -m venv "$RUNNER_TEMP/py"

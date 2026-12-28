@@ -1,7 +1,8 @@
 """Arma la base de protección de Angus Security con fuentes públicas.
 
 Uso: python herramientas/generar.py CARPETA_DE_FUENTES
-La carpeta contiene clones de las fuentes: echap, zimperium, eset, mvt, amnesty.
+La carpeta contiene clones de las fuentes (echap, zimperium, eset, mvt, amnesty)
+y el índice de F-Droid (fdroid.json).
 Escribe proteccion/base.json y proteccion/muestras.bin, que la app descarga.
 """
 
@@ -21,8 +22,20 @@ SALIDA = RAIZ / "proteccion"
 HUELLA = re.compile(r"(?<![0-9a-zA-Z])(?:[0-9a-fA-F]{64}|[0-9a-fA-F]{32})(?![0-9a-zA-Z])")
 PAQUETE = re.compile(r"^[A-Za-z]\w*(\.\w+)+$")
 SHA1 = re.compile(r"^[0-9A-F]{40}$")
-# Clave de pruebas pública de Android: la comparten apps inofensivas.
-CLAVES_PUBLICAS = {"61ED377E85D386A8DFEE6B864BD85B0BFAA5AF81"}
+# Claves de prueba de Android: su parte privada es pública y las usa cualquiera.
+CLAVES_PUBLICAS = {
+    # testkey, platform, shared, media y networkstack, en SHA-1 y en SHA-256
+    "61ED377E85D386A8DFEE6B864BD85B0BFAA5AF81",
+    "27196E386B875E76ADF700E7EA84E4C6EEE33DFA",
+    "5B368CFF2DA2686996BC95EAC190EAA4F5630FE5",
+    "B79DF4A82E90B57EA76525AB7037AB238A42F5D3",
+    "7C8BDABD21F953A1B18CCBE7B91393D9FDF94830",
+    "A40DA80A59D170CAA950CF15C18C454D47A39B26989D8B640ECD745BA71BF5DC",
+    "C8A2E9BCCF597C2FB6DC66BEE293FC13F2FC47EC77BC6B2B0D52C11F51192AB8",
+    "28BBFE4A7B97E74681DC55C2FBB6CCB8D6C74963733F6AF6AE74D8C3A6E879FD",
+    "465983F7791F2ABEB43EA2CBDC7F21A8260B72BC08A55C839FC1A43BC741A81E",
+    "E1DBADCE60DC080D15B58A014B0DCF9400E24DE23FA00B287A5A982BFEBDA2EE",
+}
 # Archivos que no son muestras de Android o que mezclan apps legítimas.
 NO_SON_MUESTRAS = re.compile(r"pdf|ipas|native|using-virtualization|CorunaDarkSword|mimicked", re.I)
 
@@ -90,7 +103,7 @@ def nombre_zimperium(ruta):
 
 
 def zimperium(b, raiz):
-    for f in sorted(raiz.rglob("*")):
+    for f in sorted(raiz.rglob("*"), key=Path.as_posix):
         rel = f.relative_to(raiz)
         if f.suffix not in (".csv", ".txt") or len(rel.parts) < 2 or ".git" in rel.parts:
             continue
@@ -107,7 +120,7 @@ def zimperium(b, raiz):
 
 
 def eset(b, raiz):
-    for readme in sorted(raiz.rglob("README.adoc")):
+    for readme in sorted(raiz.rglob("README.adoc"), key=Path.as_posix):
         muestras = readme.parent / "samples.sha256"
         if "quarterly" in readme.as_posix() or not muestras.exists():
             continue
@@ -120,16 +133,16 @@ def eset(b, raiz):
 
 def con_paquetes(b, raiz):
     """MVT y Amnistía: solo las campañas que traen paquetes de Android."""
-    for f in sorted(raiz.rglob("package_names.txt")):
+    for f in sorted(raiz.rglob("package_names.txt"), key=Path.as_posix):
         nombre = re.sub(r"^[\d_-]+", "", f.parent.name).replace("_", " ").title()
         i = b.familia(nombre, "espia")
         for p in leer(f).split():
             if PAQUETE.match(p):
                 b.paquetes.setdefault(p, i)
-        for hermano in f.parent.glob("sha256.*"):
+        for hermano in sorted(f.parent.glob("sha256.*")):
             for v in HUELLA.findall(leer(hermano)):
                 b.huella(v, i)
-    for f in sorted(raiz.glob("*btmob*/sha256.txt")):
+    for f in sorted(raiz.glob("*btmob*/sha256.txt"), key=Path.as_posix):
         i = b.familia("BTMOB", "virus")
         for v in HUELLA.findall(leer(f)):
             b.huella(v, i)
@@ -153,6 +166,22 @@ def firmas_oficiales(marca, previas):
                     a["certificate"]["sha256Fingerprint"].replace(":", "").lower()
                 )
     return {p: sorted(f) for p, f in firmas.items()}
+
+
+def firmas_abiertas(archivo):
+    """Quién firma cada app de F-Droid, que revisa el código antes de publicarla.
+
+    Se guardan 16 bytes: con menos, alguien podría fabricar una firma parecida.
+    """
+    with open(archivo, encoding="utf-8") as f:
+        paquetes = json.load(f)["packages"]
+    firmas = set()
+    for p in paquetes.values():
+        for v in p["versions"].values():
+            for h in (v["manifest"].get("signer") or {}).get("sha256", []):
+                if h.upper() not in CLAVES_PUBLICAS:
+                    firmas.add(h.lower()[:32])
+    return sorted(firmas)
 
 
 def empaquetar(tabla):
@@ -183,11 +212,13 @@ def main():
     # Una fuente alterada no debe convertir una app conocida en amenaza.
     colados = oficiales & b.paquetes.keys()
     assert not colados, f"paquetes legítimos en la lista: {colados}"
+    conocidas = firmas_abiertas(fuentes / "fdroid.json")
     muestras = empaquetar(b.sha256) + empaquetar(b.md5)
     antes = previa.get("muestras", {})
     for nombre, hay, habia in (
         ("paquetes", len(b.paquetes), len(previa.get("paquetes", {}))),
         ("certificados", len(b.certificados), len(previa.get("certificados", {}))),
+        ("firmas conocidas", len(conocidas), len(previa.get("conocidas", []))),
         ("muestras", len(b.sha256) + len(b.md5), antes.get("sha256", 0) + antes.get("md5", 0)),
     ):
         print(f"{nombre}: {hay} (antes {habia})")
@@ -206,6 +237,7 @@ def main():
             "huella": hashlib.sha256(muestras).hexdigest(),
         },
         "marcas": marcas,
+        "conocidas": conocidas,
     }
     if nueva == previa:
         print("sin cambios")
