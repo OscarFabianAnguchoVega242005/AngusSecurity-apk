@@ -37,6 +37,10 @@ Los enlaces de estafa (`herramientas/enlaces.py`) vienen de:
 - [Majestic Million](https://majestic.com/reports/majestic-million), licencia CC BY 3.0: los
   sitios más enlazados del mundo, para no confundir uno conocido con una estafa
 
+Las redes de publicidad que la app puede frenar (`herramientas/anuncios.py`) vienen de
+[StevenBlack, hosts](https://github.com/StevenBlack/hosts), licencia MIT, y de
+`herramientas/publicidad.json`.
+
 Los sitios oficiales de cada marca están en `herramientas/sitios.json`.
 
 Solo contiene huellas y nombres, nunca archivos dañinos. Los datos se

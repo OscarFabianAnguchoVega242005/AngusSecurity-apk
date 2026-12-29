@@ -1,0 +1,28 @@
+{
+  "redes": [
+    "isprog.com", "sgsnssdk.com", "i18n-pglstatp.com", "pangle.io", "tiktokpangle.us", "tiktokpangle-b.us",
+    "liftoff.io", "ogury.io", "ogury.com", "bidmachine.io", "digitalturbine.com", "hyprmx.com", "monetag.com",
+    "mobilefuse.com", "adsapi.xiaomi.com", "ad.xiaomi.com", "ad.intl.xiaomi.com", "mtgglobals.com", "rayjump.com",
+    "applvn.com", "applovin.com", "unityads.unity3d.com", "supersonicads.com", "ironsrc.mobi", "vungle.com",
+    "chartboost.com", "adcolony.com", "inner-active.mobi", "startappservice.com", "smaato.net", "doubleclick.net",
+    "googlesyndication.com", "amazon-adsystem.com", "an.facebook.com", "moloco.com", "adnxs.com", "pubmatic.com",
+    "rubiconproject.com", "propellerads.com", "popads.net", "popcash.net", "exoclick.com"
+  ],
+  "permitidos": [
+    "ads.google.com", "analytics.google.com", "ads.tiktok.com", "bingads.microsoft.com", "ads.youtube.com",
+    "advertising.amazon.de", "ads.roblox.com",
+    "awstrack.me", "hubspotlinks.com", "mlsend.com", "lnks.gd", "icptrack.com", "rs6.net", "list-manage.com",
+    "sendgrid.net", "mailgun.org", "sendibt2.com", "sendibt3.com", "mkt.com",
+    "clck.ru", "adf.ly", "found.ee", "adj.st", "app.link", "onelink.me", "page.link",
+    "awin1.com", "linksynergy.com", "pxf.io", "anrdoezrs.net", "shareasale.com", "tradedoubler.com", "jdoqocy.com",
+    "dpbolvw.net", "kqzyfj.com", "tkqlhce.com", "prf.hn", "redirectingat.com", "go2cloud.org", "evyy.net",
+    "avantlink.com", "webgains.com", "tradetracker.net", "admitad.com", "valuecommerce.com", "af.moshimo.com",
+    "cj.com", "clickbank.com", "s.click.aliexpress.com", "sjv.io", "ojrq.net",
+    "marketo.com", "clickfunnels.com", "subscribepage.com", "company.site", "freeforums.org", "mywot.com",
+    "addtoany.com", "newsbreak.com", "plarium.com", "hugedomains.com", "56.com", "myway.com", "888.com",
+    "adultfriendfinder.com", "stripchat.com", "com.com", "bizrate.com", "clickz.com",
+    "online-metrix.net", "iovation.com", "iesnare.com", "kaptcha.com", "siftscience.com", "sift.com", "arkoselabs.com",
+    "funcaptcha.com", "perimeterx.net", "px-cdn.net", "px-cloud.net", "datadome.co", "hcaptcha.com", "forter.com",
+    "riskified.com", "signifyd.com", "branch.io", "marketingcloudapis.com", "braze.com", "onesignal.com", "sentry.io"
+  ]
+}

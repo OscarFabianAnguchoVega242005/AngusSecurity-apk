@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       - name: Descargar las fuentes
         run: |
           mkdir "$RUNNER_TEMP/fuentes"
@@ -45,6 +45,11 @@ jobs:
           bajar gaso.txt https://raw.githubusercontent.com/elliotwutingfeng/GlobalAntiScamOrg-blocklist/main/global-anti-scam-org-scam-urls-pihole.txt
           bajar majestic.csv https://downloads.majestic.com/majestic_million.csv
           python3 herramientas/enlaces.py "$RUNNER_TEMP/enlaces"
+      - name: Armar las redes de publicidad
+        continue-on-error: true
+        run: |
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/hosts.txt" https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+          python3 herramientas/anuncios.py "$RUNNER_TEMP/hosts.txt"
       - name: Publicar si cambió
         run: |
           git add proteccion
